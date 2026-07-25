@@ -87,10 +87,11 @@
 
         .moon {
             width: 120px; height: 120px;
-            background: radial-gradient(circle at 35% 35%, var(--moon), #c4a67a);
+            background: radial-gradient(circle at 30% 30%, #fff5e6, #f5d78e 30%, #dba55a 60%, #b8863f);
             border-radius: 50%;
-            box-shadow: 0 0 60px rgba(232, 213, 183, 0.25),
-                        0 0 120px rgba(232, 213, 183, 0.1);
+            box-shadow: 0 0 80px rgba(245, 215, 142, 0.4),
+                        0 0 160px rgba(245, 215, 142, 0.15),
+                        inset -5px -5px 20px rgba(0,0,0,0.1);
             position: relative;
             animation: moonGlow 4s ease-in-out infinite alternate;
             transition: transform 0.15s ease-out;
@@ -101,8 +102,8 @@
         .moon:active { transform: scale(0.95); }
 
         @keyframes moonGlow {
-            0% { box-shadow: 0 0 60px rgba(232,213,183,0.25), 0 0 120px rgba(232,213,183,0.1); }
-            100% { box-shadow: 0 0 80px rgba(232,213,183,0.5), 0 0 160px rgba(232,213,183,0.2); }
+            0% { box-shadow: 0 0 80px rgba(245,215,142,0.35), 0 0 160px rgba(245,215,142,0.12); }
+            100% { box-shadow: 0 0 100px rgba(245,215,142,0.55), 0 0 200px rgba(245,215,142,0.2); }
         }
 
         .moon::after {
@@ -111,7 +112,7 @@
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             width: 60px; height: 60px;
-            background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.15), transparent);
+            background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.2), transparent);
             border-radius: 50%;
         }
 
@@ -119,11 +120,14 @@
             font-family: 'Playfair Display', serif;
             font-size: 3.2rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--text) 0%, var(--purple-light) 50%, var(--moon) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #f0e6d2;
+            text-shadow: 0 0 30px rgba(245, 215, 142, 0.15);
             margin-bottom: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2.2rem; }
+            .cards { grid-template-columns: 1fr; }
         }
 
         .hero .subtitle {
